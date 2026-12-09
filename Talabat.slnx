@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="Talabat.Application/Talabat.Application.csproj" />
-  <Project Path="Talabat.Domain/Talabat.Domain.csproj" />
-  <Project Path="Talabat.Infrastructure/Talabat.Infrastructure.csproj" />
-  <Project Path="Talabat/Talabat.Api.csproj" />
+  <Project Path="Talabat.Api/Talabat.Api.csproj" Id="247483e0-48f5-4fb6-83ac-ddba369109b4" />
+  <Project Path="Talabat.Application/Talabat.Application.csproj" Id="30606b8c-fa15-4396-b730-5b169886c10b" />
+  <Project Path="Talabat.Core/Talabat.Core.csproj" Id="7008982b-7bd3-4fa5-b9d4-1d98a3fb88ea" />
+  <Project Path="Talabat.Infrastructure/Talabat.Infrastructure.csproj" Id="6ecdc29a-4587-4b77-a8f6-d036cce948c5" />
 </Solution>
