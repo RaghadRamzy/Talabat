@@ -11,7 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTOs\" />
     <Folder Include="Features\carts\Command\" />
     <Folder Include="Features\carts\Query\" />
     <Folder Include="Features\categories\Command\" />
@@ -19,10 +18,18 @@
     <Folder Include="Features\orders\Command\" />
     <Folder Include="Features\orders\Query\" />
     <Folder Include="Features\products\Command\" />
-    <Folder Include="Features\products\Query\" />
     <Folder Include="Features\restaurant\Command\" />
     <Folder Include="Features\restaurant\Query\" />
     <Folder Include="Interfaces\" />
+    <Folder Include="MappingProfiles\" />
+    <Folder Include="Behaviors\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="MediatR" Version="15.0.0" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
   </ItemGroup>
 
 </Project>
