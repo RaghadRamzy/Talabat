@@ -7,9 +7,7 @@ namespace Talabat.Core.Entities
 {
     public class OrderItem: BaseEntity
     {
-        [ForeignKey("Order")]
         public int OrderId { get; set; }
-        [ForeignKey("Product")]
         public int ProductId { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }

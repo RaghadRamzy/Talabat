@@ -23,6 +23,14 @@
     <Folder Include="Features\restaurant\Command\" />
     <Folder Include="Features\restaurant\Query\" />
     <Folder Include="Interfaces\" />
+    <Folder Include="MappingProfiles\" />
+    <Folder Include="Behaviors\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="MediatR" Version="15.0.0" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

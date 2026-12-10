@@ -7,7 +7,7 @@ namespace Talabat.Core.Entities
 {
     public class Address: BaseEntity
     {
-        [ForeignKey("Customer")]
+       
         public int CustomerId { get; set; }
         public string street { get; set; }
         public string city { get; set; }
