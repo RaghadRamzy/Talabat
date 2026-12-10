@@ -4,7 +4,9 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Talabat.Core.Interfaces;
 using Talabat.Infrastructure.Data.Contexts;
+using Talabat.Infrastructure.Repositories;
 
 namespace Talabat.Infrastructure
 {
@@ -19,6 +21,9 @@ namespace Talabat.Infrastructure
                 options.UseSqlServer(
                     configuration.GetConnectionString("DefaultConnection"));
             });
+            services.AddScoped(
+                typeof(IGenericRepository<>),
+                typeof(GenericRepository<>)); // <> means it works with any type of entity { product , category,...}
 
             return services;
         }
