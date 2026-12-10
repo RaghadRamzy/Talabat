@@ -17,7 +17,6 @@
     <Folder Include="Features\categories\Query\" />
     <Folder Include="Features\orders\Command\" />
     <Folder Include="Features\orders\Query\" />
-    <Folder Include="Features\products\Command\" />
     <Folder Include="Features\restaurant\Command\" />
     <Folder Include="Features\restaurant\Query\" />
     <Folder Include="Interfaces\" />

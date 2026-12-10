@@ -16,5 +16,6 @@ namespace Talabat.Core.Interfaces
         void Update(T entity);
 
         void Delete(T entity);
+        Task<int> SaveAsync();
     }
 }

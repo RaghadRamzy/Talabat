@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Talabat.Core.Entities;
 using Talabat.Core.Interfaces;
 
-namespace Talabat.Application.Features.products.Query
+namespace Talabat.Application.Features.products.Query.GetAll
 {
     public class GetAllProductsQueryHandler
      : IRequestHandler<GetAllProductsQuery, List<ProductDto>>
@@ -26,6 +26,10 @@ namespace Talabat.Application.Features.products.Query
             CancellationToken cancellationToken)
         {
             var products = await _productRepository.GetAllAsync();
+
+            products = products
+               .Where(p => p.IsAvailable)
+               .ToList();      // filter the products to only include those that are available
 
             return products.Select(p => new ProductDto
             {

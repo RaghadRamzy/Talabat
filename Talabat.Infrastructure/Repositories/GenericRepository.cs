@@ -43,5 +43,15 @@ namespace Talabat.Infrastructure.Repositories
         {
             _context.Set<T>().Remove(entity);
         }
+        public async Task<int> SaveChangesAsync()
+        {
+            return await _context.SaveChangesAsync();
+        }
+
+        public async Task<int> SaveAsync()
+        {
+
+            return await _context.SaveChangesAsync();
+        }
     }
 }
