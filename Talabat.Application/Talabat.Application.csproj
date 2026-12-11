@@ -13,12 +13,8 @@
   <ItemGroup>
     <Folder Include="Features\carts\Command\" />
     <Folder Include="Features\carts\Query\" />
-    <Folder Include="Features\categories\Command\" />
-    <Folder Include="Features\categories\Query\" />
     <Folder Include="Features\orders\Command\" />
     <Folder Include="Features\orders\Query\" />
-    <Folder Include="Features\restaurant\Command\" />
-    <Folder Include="Features\restaurant\Query\" />
     <Folder Include="Interfaces\" />
     <Folder Include="MappingProfiles\" />
     <Folder Include="Behaviors\" />

@@ -6,6 +6,8 @@ using Talabat.Application.Features.products.Command.Update;
 using Talabat.Application.Features.products.Command.Delete;
 using Talabat.Application.Features.products.Query.GetAll;
 using Talabat.Application.Features.products.Query.GetById;
+using Talabat.Application.Features.categories.Command.Create;
+using Talabat.Application.Features.categories.Command.Update;
 
 namespace Talabat.Api.Controllers
 {
