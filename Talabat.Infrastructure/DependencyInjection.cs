@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Talabat.Application.Interfaces;
 using Talabat.Core.Interfaces;
 using Talabat.Infrastructure.Data.Contexts;
 using Talabat.Infrastructure.Repositories;
@@ -21,6 +22,8 @@ namespace Talabat.Infrastructure
                 options.UseSqlServer(
                     configuration.GetConnectionString("DefaultConnection"));
             });
+            services.AddScoped<ICartRepository, CartRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
             services.AddScoped(
                 typeof(IGenericRepository<>),
                 typeof(GenericRepository<>)); // <> means it works with any type of entity { product , category,...}
