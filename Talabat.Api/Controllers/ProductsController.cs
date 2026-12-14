@@ -8,6 +8,8 @@ using Talabat.Application.Features.products.Query.GetAll;
 using Talabat.Application.Features.products.Query.GetById;
 using Talabat.Application.Features.categories.Command.Create;
 using Talabat.Application.Features.categories.Command.Update;
+using Microsoft.Extensions.Logging;
+
 
 namespace Talabat.Api.Controllers
 {
@@ -15,21 +17,26 @@ namespace Talabat.Api.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly ISender _sender; 
+        private readonly ISender _sender;
+        private readonly ILogger<ProductsController> logger;
+
         // ISender is an interface that is implemented by the Mediator class, and it is used to send requests to the Mediator class
-        public ProductsController(ISender sender)
+        public ProductsController(ILogger<ProductsController> logger, ISender sender)
         {
-            _sender = sender;
+            this.logger = logger;
+            this._sender = sender;
         }
+      
 
         [HttpGet]
         public async Task<IActionResult> GetAllProducts(
             CancellationToken cancellationToken)
         {
+            logger.LogInformation("Getting all products");
             var products = await _sender.Send(
                 new GetAllProductsQuery(),
                 cancellationToken);
-
+            logger.LogInformation("Returning all products");
             return Ok(products);
         }
         [HttpPost]

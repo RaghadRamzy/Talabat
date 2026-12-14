@@ -4,14 +4,23 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Talabat.Application;
 using Talabat.Infrastructure;
 using Talabat.Infrastructure.Data.Contexts;
+using Serilog;
 namespace Talabat.Api
 {
     public class Program
     {
         public static void Main(string[] args)
         {
+            Log.Logger = new LoggerConfiguration()
+             .MinimumLevel.Information()
+              .WriteTo.Console()
+              .WriteTo.File(
+                 "Logs/log-.txt",
+                rollingInterval: RollingInterval.Day)
+              .CreateLogger(); 
+            // cofiguring serilog.
             var builder = WebApplication.CreateBuilder(args);
-           
+            builder.Services.AddSerilog();
             builder.Services.AddApplicationServices();
             builder.Services.AddInfrastructureServices(builder.Configuration);
 
@@ -48,7 +57,7 @@ namespace Talabat.Api
 
             app.UseAuthorization();
 
-
+            app.UseSerilogRequestLogging();
             app.MapControllers();
 
             app.Run();
