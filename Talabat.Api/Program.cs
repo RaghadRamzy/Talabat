@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.RateLimiting;
+using Serilog;
+using System.Threading.RateLimiting;
 using Talabat.Application;
 using Talabat.Infrastructure;
 using Talabat.Infrastructure.Data.Contexts;
-using Serilog;
+using Scalar.AspNetCore;
 namespace Talabat.Api
 {
     public class Program
@@ -22,6 +25,24 @@ namespace Talabat.Api
             // cofiguring serilog.
 
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddOpenApi();
+            // Applting Rate Limiting to the application
+            builder.Services.AddRateLimiter(options =>
+            {
+                options.AddFixedWindowLimiter("FixedPolicy", limiterOptions =>
+                {
+                    limiterOptions.PermitLimit = 5;
+
+                    limiterOptions.Window = TimeSpan.FromMinutes(1);
+
+                    limiterOptions.QueueLimit = 0;
+
+                    limiterOptions.QueueProcessingOrder =
+                        QueueProcessingOrder.OldestFirst;
+                });
+
+                options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            });
 
             //----------------------------------------Handling the CORS issue for future front-end development, allowing requests from the specified origin.-----------
             //builder.Services.AddCors(options =>
@@ -64,13 +85,24 @@ namespace Talabat.Api
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
+                app.MapOpenApi();
+
+                // Scalar UI
+                app.MapScalarApiReference();
+
+                // Swagger UI
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint(
+                        "/openapi/v1.json",
+                        "Talabat API v1");
+                });
             }
+            app.UseSwaggerUI();
             app.UseHttpsRedirection();
             app.UseCors("AllowFrontend");
             app.UseAuthorization();
-
+            app.UseRateLimiter();
             app.UseSerilogRequestLogging();
             app.MapControllers();
 

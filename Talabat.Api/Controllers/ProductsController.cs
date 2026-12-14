@@ -9,10 +9,12 @@ using Talabat.Application.Features.products.Query.GetById;
 using Talabat.Application.Features.categories.Command.Create;
 using Talabat.Application.Features.categories.Command.Update;
 using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.RateLimiting;
 
 
 namespace Talabat.Api.Controllers
 {
+    [EnableRateLimiting("FixedPolicy")] 
     [Route("api/[controller]")]
     [ApiController]
     public class ProductsController : ControllerBase
