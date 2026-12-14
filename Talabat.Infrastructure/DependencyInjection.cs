@@ -7,6 +7,7 @@ using System.Text;
 using Talabat.Application.Interfaces;
 using Talabat.Core.Interfaces;
 using Talabat.Infrastructure.Data.Contexts;
+using Talabat.Infrastructure.Interceptor;
 using Talabat.Infrastructure.Repositories;
 
 namespace Talabat.Infrastructure
@@ -17,12 +18,14 @@ namespace Talabat.Infrastructure
             this IServiceCollection services,
             IConfiguration configuration)
         {
-            services.AddDbContext<StoreContext>(options =>
+            services.AddDbContext<StoreContext>((serviceProvider,options) =>
             {
                 options.UseSqlServer(
                     configuration.GetConnectionString("DefaultConnection"));
+                options.AddInterceptors(
+                     serviceProvider.GetRequiredService<AuditInterceptor>());
             });
-           
+            services.AddScoped<AuditInterceptor>();
             services.AddScoped<ICartRepository, CartRepository>();
             services.AddScoped<IOrderRepository, OrderRepository>();
             services.AddScoped(
