@@ -24,7 +24,7 @@ namespace Talabat.Infrastructure.Data.Contexts
 
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Address> Addresses { get; set; }
-
+        public DbSet<AuditLog> AuditLogs { get; set; }
         public DbSet<Restaurant> Restaurants { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
