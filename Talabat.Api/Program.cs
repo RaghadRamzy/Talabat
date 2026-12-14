@@ -11,6 +11,7 @@ namespace Talabat.Api
     {
         public static void Main(string[] args)
         {
+
             Log.Logger = new LoggerConfiguration()
              .MinimumLevel.Information()
               .WriteTo.Console()
@@ -19,7 +20,21 @@ namespace Talabat.Api
                 rollingInterval: RollingInterval.Day)
               .CreateLogger(); 
             // cofiguring serilog.
+
             var builder = WebApplication.CreateBuilder(args);
+
+            //----------------------------------------Handling the CORS issue for future front-end development, allowing requests from the specified origin.-----------
+            //builder.Services.AddCors(options =>
+            //{
+            //    options.AddPolicy("AllowFrontend", policy =>
+            //    {
+            //        policy
+            //            .WithOrigins("http://localhost:3000")  // Replace with your frontend URL 
+            //            .AllowAnyHeader()
+            //            .AllowAnyMethod();
+            //    });
+            //});
+            // ---------------------------------------------------------------------------------------------------------------------------------------
             builder.Services.AddSerilog();
             builder.Services.AddApplicationServices();
             builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -52,9 +67,8 @@ namespace Talabat.Api
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
             app.UseHttpsRedirection();
-
+            app.UseCors("AllowFrontend");
             app.UseAuthorization();
 
             app.UseSerilogRequestLogging();
