@@ -14,18 +14,19 @@ namespace Talabat.Api
     {
         public static void Main(string[] args)
         {
-
+            #region Usingserilog
             Log.Logger = new LoggerConfiguration()
              .MinimumLevel.Information()
               .WriteTo.Console()
               .WriteTo.File(
                  "Logs/log-.txt",
                 rollingInterval: RollingInterval.Day)
-              .CreateLogger(); 
+              .CreateLogger();
             // cofiguring serilog.
+            #endregion
 
             var builder = WebApplication.CreateBuilder(args);
-            builder.Services.AddOpenApi();
+            #region RateLimiting
             // Applting Rate Limiting to the application
             builder.Services.AddRateLimiter(options =>
             {
@@ -43,7 +44,8 @@ namespace Talabat.Api
 
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             });
-
+            #endregion
+            #region CORS
             //----------------------------------------Handling the CORS issue for future front-end development, allowing requests from the specified origin.-----------
             //builder.Services.AddCors(options =>
             //{
@@ -56,6 +58,7 @@ namespace Talabat.Api
             //    });
             //});
             // ---------------------------------------------------------------------------------------------------------------------------------------
+            #endregion
             builder.Services.AddSerilog();
             builder.Services.AddApplicationServices();
             builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -67,7 +70,7 @@ namespace Talabat.Api
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
-            // for health checks
+            #region Healthchecks
             //===========================
             app.MapHealthChecks("/health");
 
@@ -80,17 +83,12 @@ namespace Talabat.Api
             {
                 Predicate = check => check.Tags.Contains("ready")
             });
-            //============================
-
+            #endregion
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
-
-                // Scalar UI
                 app.MapScalarApiReference();
-
-                // Swagger UI
                 app.UseSwaggerUI(options =>
                 {
                     options.SwaggerEndpoint(
